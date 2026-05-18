@@ -6,6 +6,7 @@ OLD_ID = 10
 NEW_USER_ID = 55443
 USER_EMAIL = "qa@SkyPro.com"
 
+
 # Тест на добавление
 def test_insert():
     engine = create_engine(db_connection_string)
@@ -28,7 +29,8 @@ def test_insert():
         row = result.fetchone()
         assert row is not None
 
-        # Удаление
+
+# Удаление
         connection.execute(
             text('DELETE FROM users WHERE user_email = :user_email'),
             {'user_email': USER_EMAIL}
